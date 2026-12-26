@@ -1,0 +1,4 @@
+.jogos { display: flex; flex-direction: column; gap: 12px; }
+.jogo { background: #161616; border: 1px solid #333; border-radius: 16px; padding: 18px; display: flex; gap: 15px; align-items: center; }
+.jogo .hora { background: #d4af37; color: #000; font-weight: bold; padding: 8px 14px; border-radius: 20px; white-space: nowrap; }
+.jogo p { color: #aaa; margin-top: 4px; }

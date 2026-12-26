@@ -1,0 +1,4 @@
+.tabela-wrap { overflow-x: auto; background: #161616; border-radius: 16px; padding: 10px; }
+table { width: 100%; border-collapse: collapse; min-width: 600px; }
+th, td { padding: 12px 8px; text-align: center; border-bottom: 1px solid #333; }
+td.time { text-align: left; font-weight: bold; }

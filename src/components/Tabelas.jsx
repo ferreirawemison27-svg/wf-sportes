@@ -1,0 +1,69 @@
+import { useState } from 'react'
+import { criar, campeonatos, categorias } from '../data/campeonatos'
+import '../styles/tabelas.css'
+
+const Bandeira = ({ codigo }) => {
+  if (!codigo) return null
+  const src = codigo.startsWith('http') ? codigo : `https://flagcdn.com/w40/${codigo}.png`
+  return <img src={src} alt="" style={{ width: 22, height: 15, borderRadius: 3, verticalAlign: 'middle', marginRight: 6, objectFit: 'cover' }} />
+}
+
+export default function Tabelas() {
+  const [aba, setAba] = useState('serieA')
+  const [categoria, setCategoria] = useState('brasileiro')
+  const lista = campeonatos.filter((c) => c.categoria === categoria)
+  const atual = campeonatos.find((c) => c.id === aba) || lista[0]
+
+  return (
+    <>
+      <h2 className="titulo">🏆 Tabelas</h2>
+
+      <nav>
+        {categorias.map((cat) => (
+          <button
+            key={cat.id}
+            className={categoria === cat.id ? 'ativo' : ''}
+            onClick={() => { setCategoria(cat.id); setAba(campeonatos.find((c) => c.categoria === cat.id).id) }}
+          >
+            {cat.id === 'mundo' ? '🌍 ' : <Bandeira codigo={cat.bandeira} />}
+            {cat.nome}
+          </button>
+        ))}
+      </nav>
+
+      <nav>
+        {lista.map((c) => (
+          <button key={c.id} className={aba === c.id ? 'ativo' : ''} onClick={() => setAba(c.id)}>
+            <Bandeira codigo={c.bandeira} />
+            {c.nome}
+          </button>
+        ))}
+      </nav>
+
+      <div className="tabela-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th><th>%</th></tr>
+          </thead>
+          <tbody>
+            {criar(atual.times).map((t) => (
+              <tr key={t.pos}>
+                <td>{t.pos}</td>
+                <td className="time">{t.time}</td>
+                <td><b>{t.p}</b></td>
+                <td>{t.j}</td>
+                <td>{t.v}</td>
+                <td>{t.e}</td>
+                <td>{t.d}</td>
+                <td>{t.gp}</td>
+                <td>{t.gc}</td>
+                <td>{t.sg}</td>
+                <td>{t.aproveitamento}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )
+}
