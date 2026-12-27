@@ -1,9 +1,14 @@
-import { jogos } from '../data/jogos'
+import { jogosHoje } from '../data/jogos-hoje'
+import { jogosAmanha } from '../data/jogos-amanha'
 import '../styles/jogos.css'
-export default function Jogos() {
+
+export default function Jogos({ dia }) {
+  const jogos = dia === 'amanha' ? jogosAmanha : jogosHoje
+  const titulo = dia === 'amanha' ? '📅 Jogos de Amanhã' : '⚽ Jogos de Hoje'
+
   return (
     <>
-      <h2 className="titulo">⚽ Jogos de Hoje</h2>
+      <h2 className="titulo">{titulo}</h2>
       <div className="jogos">
         {jogos.map((j, i) => (
           <div className="jogo" key={i}>

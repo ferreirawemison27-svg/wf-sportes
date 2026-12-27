@@ -1,10 +1,13 @@
-import { links } from '../data/jogos'
+import { links } from '../data/jogos-hoje'
 import { baixarJogos } from '../utils/baixarJogos'
 import '../styles/footer.css'
-export default function Footer() {
+
+export default function Footer({ visao }) {
+  const textoBotao = visao === 'amanha' ? '⬇️ BAIXAR JOGOS DE AMANHÃ' : visao === 'tabelas' ? '⬇️ BAIXAR TABELA' : '⬇️ BAIXAR JOGOS DE HOJE'
+
   return (
     <footer>
-      <button className="btn-baixar" onClick={baixarJogos}>⬇️ BAIXAR JOGOS</button>
+      <button className="btn-baixar" onClick={() => baixarJogos(visao)}>{textoBotao}</button>
       <h3>Siga o WF SPORTES</h3>
       <div className="redes">
         <a href={links.youtube} target="_blank" rel="noreferrer">▶️ YouTube</a>

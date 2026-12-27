@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { criar, campeonatos, categorias } from '../data/campeonatos'
 import '../styles/tabelas.css'
 
@@ -14,23 +14,19 @@ export default function Tabelas() {
   const lista = campeonatos.filter((c) => c.categoria === categoria)
   const atual = campeonatos.find((c) => c.id === aba) || lista[0]
 
+  useEffect(() => { window.__tabelaAtual = atual }, [atual])
+
   return (
     <>
       <h2 className="titulo">🏆 Tabelas</h2>
-
       <nav>
         {categorias.map((cat) => (
-          <button
-            key={cat.id}
-            className={categoria === cat.id ? 'ativo' : ''}
-            onClick={() => { setCategoria(cat.id); setAba(campeonatos.find((c) => c.categoria === cat.id).id) }}
-          >
+          <button key={cat.id} className={categoria === cat.id ? 'ativo' : ''} onClick={() => { setCategoria(cat.id); setAba(campeonatos.find((c) => c.categoria === cat.id).id) }}>
             {cat.id === 'mundo' ? '🌍 ' : <Bandeira codigo={cat.bandeira} />}
             {cat.nome}
           </button>
         ))}
       </nav>
-
       <nav>
         {lista.map((c) => (
           <button key={c.id} className={aba === c.id ? 'ativo' : ''} onClick={() => setAba(c.id)}>
@@ -39,7 +35,6 @@ export default function Tabelas() {
           </button>
         ))}
       </nav>
-
       <div className="tabela-wrap">
         <table>
           <thead>
@@ -51,13 +46,8 @@ export default function Tabelas() {
                 <td>{t.pos}</td>
                 <td className="time">{t.time}</td>
                 <td><b>{t.p}</b></td>
-                <td>{t.j}</td>
-                <td>{t.v}</td>
-                <td>{t.e}</td>
-                <td>{t.d}</td>
-                <td>{t.gp}</td>
-                <td>{t.gc}</td>
-                <td>{t.sg}</td>
+                <td>{t.j}</td><td>{t.v}</td><td>{t.e}</td><td>{t.d}</td>
+                <td>{t.gp}</td><td>{t.gc}</td><td>{t.sg}</td>
                 <td>{t.aproveitamento}%</td>
               </tr>
             ))}
