@@ -1,9 +1,54 @@
 export const jogos = [
   {
-    "hora": "19:00",
-    "casa": "Sampaio Corrêa",
-    "fora": "Moto Club",
-    "onde": "YouTube WF SPORTES",
+    "hora": "04:00",
+    "campeonato": "MARANHENSE"
+  },
+  {
+    "hora": "06:00",
+    "campeonato": "MARANHENSE"
+  },
+  {
+    "hora": "08:30",
+    "campeonato": "MARANHENSE"
+  },
+  {
+    "hora": "09:00",
+    "campeonato": "MARANHENSE"
+  },
+  {
+    "hora": "09:00",
+    "campeonato": "MARANHENSE"
+  },
+  {
+    "hora": "09:30",
+    "campeonato": "MARANHENSE"
+  },
+  {
+    "hora": "11:00",
+    "campeonato": "MARANHENSE"
+  },
+  {
+    "hora": "12:30",
+    "campeonato": "MARANHENSE"
+  },
+  {
+    "hora": "13:00",
+    "campeonato": "MARANHENSE"
+  },
+  {
+    "hora": "13:30",
+    "campeonato": "MARANHENSE"
+  },
+  {
+    "hora": "14:30",
+    "campeonato": "MARANHENSE"
+  },
+  {
+    "hora": "15:00",
+    "campeonato": "MARANHENSE"
+  },
+  {
+    "hora": "16:00",
     "campeonato": "MARANHENSE"
   }
 ]
