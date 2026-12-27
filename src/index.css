@@ -5,3 +5,14 @@ nav { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin
 nav button { background: #1a1a1a; color: #fff; border: 1px solid #333; padding: 12px 18px; border-radius: 30px; cursor: pointer; font-weight: bold; }
 nav button.ativo { background: #d4af37; color: #000; }
 .titulo { text-align: center; margin: 20px 0; font-size: 28px; }
+body {
+  background: #000 url('/fundo.jpg') center top / cover no-repeat fixed;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.68);
+  z-index: -1;
+}
