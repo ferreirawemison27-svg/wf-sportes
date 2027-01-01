@@ -1,0 +1,10 @@
+name: Atualizar jogos
+on:
+  workflow_dispatch:
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Testar chave
+        run: |
+          curl -s -H "x-apisports-key: ${{ secrets.API_FOOTBALL_KEY }}" "https://v3.football.api-sports.io/status"

@@ -93,7 +93,7 @@ export const jogosHoje = [
 ]
 
 export const links = {
-  youtube: 'https://youtube.com/@wfsportes',
-  kwai: 'https://kwai.com/@wfsportes',
-  instagram: 'https://instagram.com/w___ferreira49',
+  youtube: 'https://youtube.com/@wf_sportes?si=bdIGAmXfMlp1Z4hz',
+kwai: 'https://k.kwai.com/u/@WF_SPORTeS/CIRABgeJ',
+instagram: 'https://www.instagram.com/wf_sportes',
 }
