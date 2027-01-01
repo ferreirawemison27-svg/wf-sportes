@@ -1,0 +1,72 @@
+import { writeFileSync } from 'fs'
+
+const chave = process.env.API_FOOTBALL_KEY
+
+const campeonatos = {
+  71: ['BRASILEIRÃO', 'Premiere / Globo'],
+  72: ['SÉRIE B', 'Premiere'],
+  73: ['COPA DO BRASIL', 'Premiere / Globo'],
+  13: ['LIBERTADORES', 'ESPN / Paramount+'],
+  11: ['SUL-AMERICANA', 'ESPN / Paramount+'],
+  39: ['PREMIER LEAGUE', 'ESPN / Disney+'],
+  140: ['LA LIGA', 'ESPN / Disney+'],
+  135: ['SÉRIE A ITALIANA', 'ESPN / Disney+'],
+  78: ['BUNDESLIGA', 'CazéTV / OneFootball'],
+  61: ['LIGUE 1', 'CazéTV'],
+  94: ['LIGA PORTUGAL', 'ESPN / Disney+'],
+  2: ['CHAMPIONS LEAGUE', 'TNT / Max'],
+  3: ['EUROPA LEAGUE', 'CazéTV / Band'],
+  848: ['CONFERENCE LEAGUE', 'CazéTV'],
+  188: ['A-LEAGUE', 'YouTube A-Leagues'],
+  307: ['SAUDITA', 'CazéTV / Band'],
+  253: ['MLS', 'Apple TV'],
+  262: ['MEXICANO', 'ESPN / Disney+'],
+  128: ['ARGENTINO', 'ESPN / Disney+'],
+  88: ['HOLANDÊS', 'ESPN / Disney+'],
+  203: ['TURCO', 'ESPN / Disney+'],
+  179: ['ESCOCÊS', 'YouTube Canal Gol Brasil'],
+  144: ['BELGA', 'DAZN'],
+  136: ['SÉRIE B ITALIANA', 'SportyNet / YouTube'],
+  40: ['CHAMPIONSHIP', 'ESPN / Disney+'],
+  45: ['COPA DA INGLATERRA', 'ESPN / Disney+'],
+  48: ['COPA DA LIGA INGLESA', 'ESPN / Disney+'],
+}
+
+function dataBR(dias = 0) {
+  const d = new Date(Date.now() + dias * 86400000)
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(d)
+}
+
+async function buscar(dia) {
+  const r = await fetch(`https://v3.football.api-sports.io/fixtures?date=${dia}&timezone=America/Sao_Paulo`, {
+    headers: { 'x-apisports-key': chave }
+  })
+  const j = await r.json()
+  return j.response
+    .filter(x => campeonatos[x.league.id])
+    .map(x => ({
+      hora: x.fixture.date.slice(11, 16),
+      casa: x.teams.home.name,
+      fora: x.teams.away.name,
+      onde: campeonatos[x.league.id][1],
+      campeonato: campeonatos[x.league.id][0]
+    }))
+    .sort((a, b) => a.hora.localeCompare(b.hora))
+}
+
+const hoje = await buscar(dataBR(0))
+const amanha = await buscar(dataBR(1))
+
+const texto = `export const jogosHoje = ${JSON.stringify(hoje, null, 2)}
+
+export const jogosAmanha = ${JSON.stringify(amanha, null, 2)}
+
+export const links = {
+  youtube: 'https://youtube.com/@wf_sportes?si=bdIGAmXfMlp1Z4hz',
+  kwai: 'https://k.kwai.com/u/@WF_SPORTeS/CIRABgeJ',
+  instagram: 'https://www.instagram.com/wf_sportes',
+}
+`
+
+writeFileSync('src/data/jogos-hoje.js', texto)
+console.log('Hoje:', hoje.length, 'Amanha:', amanha.length)
