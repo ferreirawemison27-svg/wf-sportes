@@ -81,36 +81,32 @@ export const links = {
 
 writeFileSync('src/data/jogos-amanha.js', textoAmanha)
 console.log('Hoje:', hoje.length, 'Amanha:', amanha.length)
+
 const ligasTabela = {
-  serieA: [71, 'br'], serieB: [72, 'br'], serieC: [75, 'br'],
-  premier: [39, 'eu'], laliga: [140, 'eu'], serieAIt: [135, 'eu'],
-  mls: [253, 'br'], arabia: [307, 'eu'],
+  serieA: 'bra.1', serieB: 'bra.2', premier: 'eng.1',
+  laliga: 'esp.1', serieAIt: 'ita.1', mls: 'usa.1', arabia: 'sau.1',
 }
 
-async function buscarTabela(id, tipo) {
-  const ano = new Date().getFullYear()
-  const mes = new Date().getMonth() + 1
-  let temporada = tipo === 'eu' && mes < 7 ? ano - 1 : ano
-  for (let i = 0; i < 2; i++) {
-    const r = await fetch(`https://v3.football.api-sports.io/standings?league=${id}&season=${temporada}`, {
-      headers: { 'x-apisports-key': chave }
-    })
-    const j = await r.json()
-    const lista = j.response?.[0]?.league?.standings?.[0]
-    if (lista?.length) return lista.map(t => ({
-      pos: t.rank, time: t.team.name, p: t.points,
-      j: t.all.played, v: t.all.win, e: t.all.draw, d: t.all.lose,
-      gp: t.all.goals.for, gc: t.all.goals.against, sg: t.goalsDiff,
-      aproveitamento: t.all.played ? Math.round(t.points / (t.all.played * 3) * 100) : 0
-    }))
-    temporada--
-  }
-  return []
+async function buscarTabela(slug) {
+  const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/standings`)
+  const j = await r.json()
+  const lista = j.children?.[0]?.standings?.entries || []
+  return lista.map((e, i) => {
+    const s = Object.fromEntries(e.stats.map(x => [x.name, x.value]))
+    const jogos = s.gamesPlayed || 0
+    return {
+      pos: i + 1, time: e.team.displayName, p: s.points || 0,
+      j: jogos, v: s.wins || 0, e: s.ties || 0, d: s.losses || 0,
+      gp: s.pointsFor || 0, gc: s.pointsAgainst || 0,
+      sg: (s.pointsFor || 0) - (s.pointsAgainst || 0),
+      aproveitamento: jogos ? Math.round((s.points || 0) / (jogos * 3) * 100) : 0
+    }
+  })
 }
 
 const tabelas = {}
-for (const [nome, [id, tipo]] of Object.entries(ligasTabela)) {
-  tabelas[nome] = await buscarTabela(id, tipo)
+for (const [nome, slug] of Object.entries(ligasTabela)) {
+  tabelas[nome] = await buscarTabela(slug)
   console.log('Tabela', nome, tabelas[nome].length)
 }
 writeFileSync('src/data/tabelas.js', `export const tabelas = ${JSON.stringify(tabelas, null, 2)}\n`)
