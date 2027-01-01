@@ -88,9 +88,9 @@ const ligasTabela = {
 }
 
 async function buscarTabela(slug) {
-  const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/standings`)
+  const r = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${slug}/standings`)
   const j = await r.json()
-  const lista = j.children?.[0]?.standings?.entries || []
+  const lista = j.children?.[0]?.standings?.entries || j.standings?.entries || j.children?.[0]?.entries || []
   return lista.map((e, i) => {
     const s = Object.fromEntries(e.stats.map(x => [x.name, x.value]))
     const jogos = s.gamesPlayed || 0
