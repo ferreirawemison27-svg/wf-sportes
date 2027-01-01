@@ -1,4 +1,4 @@
-export const jogos = [
+export const jogosAmanha = [
   {
     "hora": "01:00",
     "casa": "Wellington Phoenix",
