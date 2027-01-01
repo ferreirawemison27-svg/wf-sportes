@@ -83,14 +83,16 @@ writeFileSync('src/data/jogos-amanha.js', textoAmanha)
 console.log('Hoje:', hoje.length, 'Amanha:', amanha.length)
 
 const ligasTabela = {
-  serieA: 'bra.1', serieB: 'bra.2', premier: 'eng.1',
-  laliga: 'esp.1', serieAIt: 'ita.1', mls: 'usa.1', arabia: 'sau.1',
+  serieA: 'bra.1', serieB: 'bra.2', serieC: 'bra.3', serieD: 'bra.4',
+  premier: 'eng.1', laliga: 'esp.1', serieAIt: 'ita.1',
+  mls: 'usa.1', arabia: 'ksa.1',
+  carioca: 'bra.carioca', paulista: 'bra.paulista', maranhense: 'bra.maranhense',
 }
 
 async function buscarTabela(slug) {
   const r = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${slug}/standings`)
   const j = await r.json()
-  const lista = j.children?.[0]?.standings?.entries || j.standings?.entries || j.children?.[0]?.entries || []
+  const lista = (j.children || []).flatMap(c => c.standings?.entries || c.entries || [])
   return lista.map((e, i) => {
     const s = Object.fromEntries(e.stats.map(x => [x.name, x.value]))
     const jogos = s.gamesPlayed || 0
