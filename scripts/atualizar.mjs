@@ -70,7 +70,7 @@ export const links = {
 
 writeFileSync('src/data/jogos-hoje.js', texto)
 
-const textoAmanha = `export const jogos = ${JSON.stringify(amanha, null, 2)}
+const textoAmanha = `export const jogosAmanha = ${JSON.stringify(amanha, null, 2)}
 
 export const links = {
   youtube: 'https://youtube.com/@wf_sportes?si=bdIGAmXfMlp1Z4hz',
