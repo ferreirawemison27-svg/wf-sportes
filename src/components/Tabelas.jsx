@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { criar, campeonatos, categorias } from '../data/campeonatos'
+import { tabelas } from '../data/tabelas'
 import '../styles/tabelas.css'
 
 const Bandeira = ({ codigo }) => {
@@ -13,6 +14,7 @@ export default function Tabelas() {
   const [categoria, setCategoria] = useState('brasileiro')
   const lista = campeonatos.filter((c) => c.categoria === categoria)
   const atual = campeonatos.find((c) => c.id === aba) || lista[0]
+  const linhas = tabelas[atual.id]?.length ? tabelas[atual.id] : criar(atual.times)
 
   useEffect(() => { window.__tabelaAtual = atual }, [atual])
 
@@ -41,7 +43,7 @@ export default function Tabelas() {
             <tr><th>#</th><th>Time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th><th>%</th></tr>
           </thead>
           <tbody>
-            {criar(atual.times).map((t) => (
+            {linhas.map((t) => (
               <tr key={t.pos}>
                 <td>{t.pos}</td>
                 <td className="time">{t.time}</td>
