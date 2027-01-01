@@ -5,6 +5,8 @@ jobs:
   testar:
     runs-on: ubuntu-latest
     steps:
-      - name: Testar chave
+      - name: Testar jogos de hoje
         run: |
-          curl -s -H "x-apisports-key: ${{ secrets.API_FOOTBALL_KEY }}" "https://v3.football.api-sports.io/status"
+          HOJE=$(TZ=America/Sao_Paulo date +%F)
+          echo "Data: $HOJE"
+          curl -s -H "x-apisports-key: ${{ secrets.API_FOOTBALL_KEY }}" "https://v3.football.api-sports.io/fixtures?date=$HOJE&timezone=America/Sao_Paulo" | head -c 1000
