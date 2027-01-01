@@ -19,6 +19,6 @@ jobs:
         run: |
           git config user.name "WF SPORTES"
           git config user.email "ferreirawemison27@gmail.com"
-          git add src/data/jogos-hoje.js
+          git add src/data/
           git diff --cached --quiet || git commit -m "jogos automaticos"
           git push

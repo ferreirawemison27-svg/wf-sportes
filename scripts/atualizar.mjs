@@ -69,4 +69,15 @@ export const links = {
 `
 
 writeFileSync('src/data/jogos-hoje.js', texto)
+
+const textoAmanha = `export const jogos = ${JSON.stringify(amanha, null, 2)}
+
+export const links = {
+  youtube: 'https://youtube.com/@wf_sportes?si=bdIGAmXfMlp1Z4hz',
+  kwai: 'https://k.kwai.com/u/@WF_SPORTeS/CIRABgeJ',
+  instagram: 'https://www.instagram.com/wf_sportes',
+}
+`
+
+writeFileSync('src/data/jogos-amanha.js', textoAmanha)
 console.log('Hoje:', hoje.length, 'Amanha:', amanha.length)
