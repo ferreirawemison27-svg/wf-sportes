@@ -3,34 +3,35 @@ import { writeFileSync } from 'fs'
 const chave = process.env.API_FOOTBALL_KEY
 
 const campeonatos = {
-  71: ['BRASILEIRÃO', 'Premiere / Globo'],
-  72: ['SÉRIE B', 'Premiere'],
-  73: ['COPA DO BRASIL', 'Premiere / Globo'],
-  13: ['LIBERTADORES', 'ESPN / Paramount+'],
-  11: ['SUL-AMERICANA', 'ESPN / Paramount+'],
-  39: ['PREMIER LEAGUE', 'ESPN / Disney+'],
-  140: ['LA LIGA', 'ESPN / Disney+'],
-  135: ['SÉRIE A ITALIANA', 'ESPN / Disney+'],
-  78: ['BUNDESLIGA', 'CazéTV / OneFootball'],
-  61: ['LIGUE 1', 'CazéTV'],
+  71: ['BRASILEIRÃO', 'Globo / Record / CazéTV / Prime Video / Premiere / SporTV'],
+  72: ['SÉRIE B', 'SportyNet / ESPN / Disney+ / Premiere / XSports'],
+  73: ['COPA DO BRASIL', 'Globo / Prime Video / ESPN / Disney+'],
+  13: ['LIBERTADORES', 'Globo / ESPN / Disney+ / HBO Max / SporTV'],
+  11: ['SUL-AMERICANA', 'ESPN / Disney+ / TNT Sports YouTube'],
+  39: ['PREMIER LEAGUE', 'ESPN / Disney+ / CazéTV'],
+  140: ['LA LIGA', 'CazéTV / SportyNet'],
+  135: ['SÉRIE A ITALIANA', 'ESPN / Disney+ / SportyNet'],
+  78: ['BUNDESLIGA', 'SporTV / CazéTV / SportyNet / Canal GOAT / XSports / OneFootball'],
+  61: ['LIGUE 1', 'CazéTV / XSports / CNN Brasil'],
   94: ['LIGA PORTUGAL', 'ESPN / Disney+'],
-  2: ['CHAMPIONS LEAGUE', 'TNT / Max'],
-  3: ['EUROPA LEAGUE', 'CazéTV / Band'],
-  848: ['CONFERENCE LEAGUE', 'CazéTV'],
+  2: ['CHAMPIONS LEAGUE', 'HBO Max / TNT / SBT'],
+  3: ['EUROPA LEAGUE', 'ESPN / Disney+ / CazéTV / Band / Prime Video / Canal GOAT'],
+  848: ['CONFERENCE LEAGUE', 'ESPN / Disney+ / CazéTV / Canal GOAT / Prime Video'],
   188: ['A-LEAGUE', 'YouTube A-Leagues'],
-  307: ['SAUDITA', 'CazéTV / Band'],
+  307: ['SAUDITA', 'Canal GOAT / XSports / Band Sports'],
   253: ['MLS', 'Apple TV'],
-  262: ['MEXICANO', 'ESPN / Disney+'],
+  262: ['MEXICANO', 'ESPN / Disney+ / SportyNet'],
   128: ['ARGENTINO', 'ESPN / Disney+'],
   88: ['HOLANDÊS', 'ESPN / Disney+'],
-  203: ['TURCO', 'ESPN / Disney+'],
-  179: ['ESCOCÊS', 'YouTube Canal Gol Brasil'],
-  144: ['BELGA', 'DAZN'],
+  203: ['TURCO', 'ESPN / Disney+ / DAZN'],
+  179: ['ESCOCÊS', 'ESPN / Disney+'],
+  144: ['BELGA', 'ESPN / Disney+'],
   136: ['SÉRIE B ITALIANA', 'SportyNet / YouTube'],
   40: ['CHAMPIONSHIP', 'ESPN / Disney+'],
   45: ['COPA DA INGLATERRA', 'ESPN / Disney+'],
   48: ['COPA DA LIGA INGLESA', 'ESPN / Disney+'],
 }
+
 
 function dataBR(dias = 0) {
   const d = new Date(Date.now() + dias * 86400000)
@@ -111,4 +112,49 @@ for (const [nome, slug] of Object.entries(ligasTabela)) {
   tabelas[nome] = await buscarTabela(slug)
   console.log('Tabela', nome, tabelas[nome].length)
 }
+
+const ligasGoal = {
+  serieC: 'Serie C', serieD: 'Serie D',
+  paulista: 'Paulista', carioca: 'Carioca', maranhense: 'Maranhense',
+}
+
+async function buscarGoal(termo) {
+  const auth = { Authorization: `Bearer ${process.env.GOAL_API_KEY}` }
+  const r = await fetch(`https://api.goal-api.com/v1/leagues?search=${encodeURIComponent(termo)}&limit=20`, { headers: auth })
+  const j = await r.json()
+  const lista = j.data || []
+  console.log('GOAL busca', termo, lista.map(l => l.name + ' | ' + (l.country?.name || l.country || '')))
+  const liga = lista.find(l => (l.country?.name || l.country) === 'Brazil') || lista[0]
+  if (!liga) return []
+  const r2 = await fetch(`https://api.goal-api.com/v1/standings/${liga.id}`, { headers: auth })
+  const j2 = await r2.json()
+  const linhas = Array.isArray(j2.data) ? j2.data : []
+  return linhas.map((t, i) => {
+    const jogos = t.overallLeaguePlayed ?? t.played ?? 0
+    const pontos = t.overallLeaguePTS ?? t.points ?? 0
+    const gp = t.overallLeagueGF ?? t.goalsFor ?? 0
+    const gc = t.overallLeagueGA ?? t.goalsAgainst ?? 0
+    return {
+      pos: t.overallLeaguePosition ?? t.position ?? i + 1,
+      time: t.team?.name || t.teamName || '',
+      p: pontos, j: jogos,
+      v: t.overallLeagueW ?? t.won ?? 0,
+      e: t.overallLeagueD ?? t.drawn ?? 0,
+      d: t.overallLeagueL ?? t.lost ?? 0,
+      gp, gc, sg: gp - gc,
+      aproveitamento: jogos ? Math.round(pontos / (jogos * 3) * 100) : 0
+    }
+  })
+}
+
+for (const [nome, termo] of Object.entries(ligasGoal)) {
+  try {
+    const tabela = await buscarGoal(termo)
+    if (tabela.length) tabelas[nome] = tabela
+    console.log('Tabela GOAL', nome, tabela.length)
+  } catch (err) {
+    console.log('Tabela GOAL erro', nome, err.message)
+  }
+}
+
 writeFileSync('src/data/tabelas.js', `export const tabelas = ${JSON.stringify(tabelas, null, 2)}\n`)
