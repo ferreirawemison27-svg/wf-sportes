@@ -158,44 +158,37 @@ for (const [nome, par] of Object.entries(ligasGoal)) {
   }
 }
 
-const ligasApi = {
-  serieD: [80, 2026],
-  carioca: [83, 2027],
+const ligasGoal2 = {
+  serieD: ['Serie D', 'Serie D'],
+  carioca: ['Carioca', 'Carioca Série A'],
 }
 
-async function buscarApi(league, season) {
-  const r = await fetch(`https://v3.football.api-sports.io/standings?league=${league}&season=${season}`, {
-    headers: { 'x-apisports-key': chave }
-  })
+async function testarGoal(busca, exato) {
+  const auth = { Authorization: `Bearer ${process.env.GOAL_API_KEY}` }
+  const r = await fetch(`https://api.goal-api.com/v1/leagues?search=${encodeURIComponent(busca)}&limit=20`, { headers: auth })
   const j = await r.json()
-  console.log('API liga', league, season, 'erros', JSON.stringify(j.errors), 'resultados', j.results)
-  const grupos = j.response?.[0]?.league?.standings || []
-  console.log('API grupos', league, grupos.map(g => g.length + ':' + (g[0]?.group || '') + ':' + (g[0]?.team?.name || '')))
-  const mapa = new Map()
-  for (const grupo of grupos) {
-    for (const t of grupo) {
-      const jogos = t.all?.played || 0
-      const linha = {
-        pos: 0, time: t.team?.name || '', p: t.points || 0, j: jogos,
-        v: t.all?.win || 0, e: t.all?.draw || 0, d: t.all?.lose || 0,
-        gp: t.all?.goals?.for || 0, gc: t.all?.goals?.against || 0,
-        sg: t.goalsDiff || 0,
-        aproveitamento: jogos ? Math.round((t.points || 0) / (jogos * 3) * 100) : 0
-      }
-      if (!mapa.has(linha.time) || jogos > mapa.get(linha.time).j) mapa.set(linha.time, linha)
+  const liga = (j.data || []).find(l => l.name === exato && (l.country?.name || l.country) === 'Brazil')
+  if (!liga) return
+  const urls = [
+    `https://api.goal-api.com/v1/fixtures?leagueId=${liga.id}&limit=5`,
+    `https://api.goal-api.com/v1/fixtures/${liga.id}?limit=5`,
+    `https://api.goal-api.com/v1/leagues/${liga.id}/fixtures?limit=5`,
+    `https://api.goal-api.com/v1/leagues/${liga.id}/teams?limit=5`,
+    `https://api.goal-api.com/v1/teams?leagueId=${liga.id}&limit=5`,
+  ]
+  for (const url of urls) {
+    try {
+      const rr = await fetch(url, { headers: auth })
+      const jj = await rr.json().catch(() => ({}))
+      console.log('TESTE', exato, rr.status, url.replace('https://api.goal-api.com/v1/', ''), Object.keys(jj), Array.isArray(jj.data) ? jj.data.length : typeof jj.data, JSON.stringify(jj.data?.[0] || jj).slice(0, 300))
+    } catch (err) {
+      console.log('TESTE erro', exato, url, err.message)
     }
   }
-  return [...mapa.values()].sort((a, b) => b.p - a.p || b.sg - a.sg || b.gp - a.gp).map((t, i) => ({ ...t, pos: i + 1 }))
 }
 
-for (const [nome, par] of Object.entries(ligasApi)) {
-  try {
-    const tabela = await buscarApi(par[0], par[1])
-    if (tabela.length) tabelas[nome] = tabela
-    console.log('Tabela API', nome, tabela.length, tabela.slice(0, 5).map(t => t.time))
-  } catch (err) {
-    console.log('Tabela API erro', nome, err.message)
-  }
+for (const par of Object.values(ligasGoal2)) {
+  await testarGoal(par[0], par[1])
 }
 
 writeFileSync('src/data/tabelas.js', `export const tabelas = ${JSON.stringify(tabelas, null, 2)}\n`)
