@@ -14,12 +14,19 @@ export default function Tabelas() {
   const [categoria, setCategoria] = useState('brasileiro')
   const lista = campeonatos.filter((c) => c.categoria === categoria)
   const atual = campeonatos.find((c) => c.id === aba) || lista[0]
-  const linhas = tabelas[atual.id]?.length ? tabelas[atual.id] : criar(atual.times)
+  const linhasBrutas = tabelas[atual.id]?.length ? tabelas[atual.id] : criar(atual.times || [])
+  const linhas = linhasBrutas.map((t, i) => ({
+    pos: t.pos ?? i + 1,
+    time: typeof t.time === 'string' ? t.time : (t.time?.name || ''),
+    p: t.p ?? 0, j: t.j ?? 0, v: t.v ?? 0, e: t.e ?? 0, d: t.d ?? 0,
+    gp: t.gp ?? 0, gc: t.gc ?? 0, sg: t.sg ?? 0,
+    aproveitamento: t.aproveitamento ?? 0
+  }))
 
   useEffect(() => { window.__tabelaAtual = atual }, [atual])
 
   return (
-    <>
+    <div translate="no" className="notranslate">
       <h2 className="titulo">🏆 Tabelas</h2>
       <nav>
         {categorias.map((cat) => (
@@ -37,14 +44,14 @@ export default function Tabelas() {
           </button>
         ))}
       </nav>
-      <div className="tabela-wrap">
+      <div className="tabela-wrap" key={aba}>
         <table>
           <thead>
             <tr><th>#</th><th>Time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th><th>%</th></tr>
           </thead>
           <tbody>
-            {linhas.map((t) => (
-              <tr key={t.pos}>
+            {linhas.map((t, i) => (
+              <tr key={aba + '-' + i}>
                 <td>{t.pos}</td>
                 <td className="time">{t.time}</td>
                 <td><b>{t.p}</b></td>
@@ -56,6 +63,6 @@ export default function Tabelas() {
           </tbody>
         </table>
       </div>
-    </>
+    </div>
   )
 }
