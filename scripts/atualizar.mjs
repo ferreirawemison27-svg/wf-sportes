@@ -32,7 +32,6 @@ const campeonatos = {
   48: ['COPA DA LIGA INGLESA', 'ESPN / Disney+'],
 }
 
-
 function dataBR(dias = 0) {
   const d = new Date(Date.now() + dias * 86400000)
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(d)
@@ -115,7 +114,7 @@ for (const [nome, slug] of Object.entries(ligasTabela)) {
 
 const ligasGoal = {
   serieC: 'Serie C', serieD: 'Serie D',
-  paulista: 'Paulista', carioca: 'Carioca', maranhense: 'Maranhense',
+  paulista: 'Paulista A1', carioca: 'Carioca Série A', maranhense: 'Maranhense 1',
 }
 
 async function buscarGoal(termo) {
@@ -124,7 +123,7 @@ async function buscarGoal(termo) {
   const j = await r.json()
   const lista = j.data || []
   console.log('GOAL busca', termo, lista.map(l => l.name + ' | ' + (l.country?.name || l.country || '')))
-  const liga = lista.find(l => (l.country?.name || l.country) === 'Brazil') || lista[0]
+  const liga = lista.find(l => l.name === termo && (l.country?.name || l.country) === 'Brazil') || lista[0]
   if (!liga) return []
   const r2 = await fetch(`https://api.goal-api.com/v1/standings/${liga.id}`, { headers: auth })
   const j2 = await r2.json()
