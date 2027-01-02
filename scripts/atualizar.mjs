@@ -158,25 +158,61 @@ for (const [nome, par] of Object.entries(ligasGoal)) {
   }
 }
 
-const ligasGoal2 = {
-  serieD: ['Serie D', 'Serie D'],
-  carioca: ['Carioca', 'Carioca Série A'],
+const ligasJogos = {
+  serieD: ['Serie D', 'Serie D', '2026'],
+  carioca: ['Carioca', 'Carioca Série A', '2027'],
 }
 
-async function testarGoal(busca, exato) {
+async function tabelaDosJogos(busca, exato, ano) {
   const auth = { Authorization: `Bearer ${process.env.GOAL_API_KEY}` }
   const r = await fetch(`https://api.goal-api.com/v1/leagues?search=${encodeURIComponent(busca)}&limit=20`, { headers: auth })
   const j = await r.json()
   const liga = (j.data || []).find(l => l.name === exato && (l.country?.name || l.country) === 'Brazil')
-  if (!liga) return
-  const rr = await fetch(`https://api.goal-api.com/v1/leagues/${liga.id}/fixtures?limit=3`, { headers: auth })
-  const jj = await rr.json()
-  console.log('PAGINA', exato, JSON.stringify(jj.pagination))
-  console.log('JOGO', exato, JSON.stringify(jj.data?.[0], null, 1))
+  if (!liga) return []
+  const jogos = []
+  let offset = 0
+  while (true) {
+    const rr = await fetch(`https://api.goal-api.com/v1/leagues/${liga.id}/fixtures?limit=1000&offset=${offset}`, { headers: auth })
+    const jj = await rr.json()
+    jogos.push(...(jj.data || []))
+    if (!jj.pagination?.hasMore) break
+    offset += jj.data.length
+  }
+  const doAno = jogos.filter(x => x.leagueYear === ano)
+  console.log('Jogos', exato, ano, doAno.length, 'de', jogos.length)
+  const mapa = new Map()
+  const linha = (nome) => {
+    if (!mapa.has(nome)) mapa.set(nome, { pos: 0, time: nome, p: 0, j: 0, v: 0, e: 0, d: 0, gp: 0, gc: 0, sg: 0, aproveitamento: 0 })
+    return mapa.get(nome)
+  }
+  for (const x of doAno) {
+    const casa = linha(x.homeTeam?.name || x.homeTeamName)
+    const fora = linha(x.awayTeam?.name || x.awayTeamName)
+    if (x.matchStatus !== 'FINISHED') continue
+    const gc = Number(x.homeTeamScore), gf = Number(x.awayTeamScore)
+    if (Number.isNaN(gc) || Number.isNaN(gf)) continue
+    casa.j++; fora.j++
+    casa.gp += gc; casa.gc += gf
+    fora.gp += gf; fora.gc += gc
+    if (gc > gf) { casa.v++; casa.p += 3; fora.d++ }
+    else if (gf > gc) { fora.v++; fora.p += 3; casa.d++ }
+    else { casa.e++; fora.e++; casa.p++; fora.p++ }
+  }
+  for (const t of mapa.values()) {
+    t.sg = t.gp - t.gc
+    t.aproveitamento = t.j ? Math.round(t.p / (t.j * 3) * 100) : 0
+  }
+  return [...mapa.values()].sort((a, b) => b.p - a.p || b.v - a.v || b.sg - a.sg || b.gp - a.gp).map((t, i) => ({ ...t, pos: i + 1 }))
 }
 
-for (const par of Object.values(ligasGoal2)) {
-  await testarGoal(par[0], par[1])
+for (const [nome, par] of Object.entries(ligasJogos)) {
+  try {
+    const tabela = await tabelaDosJogos(par[0], par[1], par[2])
+    if (tabela.length) tabelas[nome] = tabela
+    console.log('Tabela JOGOS', nome, tabela.length, tabela.slice(0, 5).map(t => t.time + ' ' + t.p))
+  } catch (err) {
+    console.log('Tabela JOGOS erro', nome, err.message)
+  }
 }
 
 writeFileSync('src/data/tabelas.js', `export const tabelas = ${JSON.stringify(tabelas, null, 2)}\n`)
