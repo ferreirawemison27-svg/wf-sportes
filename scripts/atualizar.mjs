@@ -128,10 +128,10 @@ async function buscarGoal(busca, exato) {
   console.log('GOAL busca', busca, lista.map(l => l.name + ' | ' + (l.country?.name || l.country || '')))
   const liga = lista.find(l => l.name === exato && (l.country?.name || l.country) === 'Brazil') || lista[0]
   if (!liga) return []
-  console.log('GOAL liga', exato, JSON.stringify(liga))
-  const r2 = await fetch(`https://api.goal-api.com/v1/standings/${liga.id}`, { headers: auth })
+  const r2 = await fetch(`https://api.goal-api.com/v1/standings/${liga.id}?limit=200`, { headers: auth })
   const j2 = await r2.json()
-  console.log('GOAL standings chaves', exato, Object.keys(j2), Array.isArray(j2.data) ? j2.data.length : typeof j2.data)
+  console.log('GOAL standings chaves', exato, Object.keys(j2), Array.isArray(j2.data) ? j2.data.length : typeof j2.data, 'count', j2.count)
+  console.log('GOAL linhas', exato, (j2.data || []).map(t => (t.team?.name || t.teamName) + ' j=' + (t.overallLeaguePlayed ?? t.played) + ' p=' + (t.overallLeaguePTS ?? t.points) + ' pos=' + (t.overallLeaguePosition ?? t.position)))
   const linhas = Array.isArray(j2.data) ? j2.data : []
   const mapa = new Map()
   for (const t of linhas) {
