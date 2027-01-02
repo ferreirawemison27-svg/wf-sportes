@@ -1,135 +1,6 @@
 export const jogosHoje = [
   {
     "hora": "01:00",
-    "casa": "Auckland",
-    "fora": "Adelaide United",
-    "onde": "YouTube A-Leagues",
-    "campeonato": "A-LEAGUE"
-  },
-  {
-    "hora": "05:00",
-    "casa": "Western Sydney Wanderers",
-    "fora": "Macarthur",
-    "onde": "YouTube A-Leagues",
-    "campeonato": "A-LEAGUE"
-  },
-  {
-    "hora": "09:30",
-    "casa": "Millwall",
-    "fora": "Wolves",
-    "onde": "ESPN / Disney+",
-    "campeonato": "CHAMPIONSHIP"
-  },
-  {
-    "hora": "09:50",
-    "casa": "Abha",
-    "fora": "Al-Fateh",
-    "onde": "Canal GOAT / XSports / Band Sports",
-    "campeonato": "SAUDITA"
-  },
-  {
-    "hora": "11:00",
-    "casa": "NEOM",
-    "fora": "Al-Ahli Jeddah",
-    "onde": "Canal GOAT / XSports / Band Sports",
-    "campeonato": "SAUDITA"
-  },
-  {
-    "hora": "12:00",
-    "casa": "Birmingham",
-    "fora": "Portsmouth",
-    "onde": "ESPN / Disney+",
-    "campeonato": "CHAMPIONSHIP"
-  },
-  {
-    "hora": "12:00",
-    "casa": "Bristol City",
-    "fora": "West Ham",
-    "onde": "ESPN / Disney+",
-    "campeonato": "CHAMPIONSHIP"
-  },
-  {
-    "hora": "12:00",
-    "casa": "Derby",
-    "fora": "Blackburn",
-    "onde": "ESPN / Disney+",
-    "campeonato": "CHAMPIONSHIP"
-  },
-  {
-    "hora": "12:00",
-    "casa": "Middlesbrough",
-    "fora": "Preston",
-    "onde": "ESPN / Disney+",
-    "campeonato": "CHAMPIONSHIP"
-  },
-  {
-    "hora": "12:00",
-    "casa": "Norwich",
-    "fora": "Lincoln",
-    "onde": "ESPN / Disney+",
-    "campeonato": "CHAMPIONSHIP"
-  },
-  {
-    "hora": "12:00",
-    "casa": "Southampton",
-    "fora": "Cardiff",
-    "onde": "ESPN / Disney+",
-    "campeonato": "CHAMPIONSHIP"
-  },
-  {
-    "hora": "12:00",
-    "casa": "Swansea",
-    "fora": "Charlton",
-    "onde": "ESPN / Disney+",
-    "campeonato": "CHAMPIONSHIP"
-  },
-  {
-    "hora": "12:00",
-    "casa": "Watford",
-    "fora": "QPR",
-    "onde": "ESPN / Disney+",
-    "campeonato": "CHAMPIONSHIP"
-  },
-  {
-    "hora": "12:00",
-    "casa": "West Brom",
-    "fora": "Stoke City",
-    "onde": "ESPN / Disney+",
-    "campeonato": "CHAMPIONSHIP"
-  },
-  {
-    "hora": "12:00",
-    "casa": "Wrexham",
-    "fora": "Bolton",
-    "onde": "ESPN / Disney+",
-    "campeonato": "CHAMPIONSHIP"
-  },
-  {
-    "hora": "13:30",
-    "casa": "Al-Nassr",
-    "fora": "Al-Hilal Saudi FC",
-    "onde": "Canal GOAT / XSports / Band Sports",
-    "campeonato": "SAUDITA"
-  },
-  {
-    "hora": "14:30",
-    "casa": "Burnley",
-    "fora": "Sheffield Utd",
-    "onde": "ESPN / Disney+",
-    "campeonato": "CHAMPIONSHIP"
-  },
-  {
-    "hora": "17:00",
-    "casa": "Leeds",
-    "fora": "Everton",
-    "onde": "ESPN / Disney+ / CazéTV",
-    "campeonato": "PREMIER LEAGUE"
-  }
-]
-
-export const jogosAmanha = [
-  {
-    "hora": "01:00",
     "casa": "Wellington Phoenix",
     "fora": "Newcastle Jets",
     "onde": "YouTube A-Leagues",
@@ -342,6 +213,156 @@ export const jogosAmanha = [
     "hora": "17:30",
     "casa": "Sporting CP",
     "fora": "Santa Clara",
+    "onde": "ESPN / Disney+",
+    "campeonato": "LIGA PORTUGAL"
+  }
+]
+
+export const jogosAmanha = [
+  {
+    "hora": "03:00",
+    "casa": "Melbourne Victory",
+    "fora": "Perth Glory",
+    "onde": "YouTube A-Leagues",
+    "campeonato": "A-LEAGUE"
+  },
+  {
+    "hora": "08:30",
+    "casa": "Inter",
+    "fora": "Sassuolo",
+    "onde": "ESPN / Disney+ / SportyNet",
+    "campeonato": "SÉRIE A ITALIANA"
+  },
+  {
+    "hora": "09:00",
+    "casa": "Rangers",
+    "fora": "Celtic",
+    "onde": "ESPN / Disney+",
+    "campeonato": "ESCOCÊS"
+  },
+  {
+    "hora": "10:00",
+    "casa": "Villarreal",
+    "fora": "Sevilla",
+    "onde": "CazéTV / SportyNet",
+    "campeonato": "LA LIGA"
+  },
+  {
+    "hora": "11:00",
+    "casa": "Como",
+    "fora": "Lecce",
+    "onde": "ESPN / Disney+ / SportyNet",
+    "campeonato": "SÉRIE A ITALIANA"
+  },
+  {
+    "hora": "11:00",
+    "casa": "Udinese",
+    "fora": "Atalanta",
+    "onde": "ESPN / Disney+ / SportyNet",
+    "campeonato": "SÉRIE A ITALIANA"
+  },
+  {
+    "hora": "11:00",
+    "casa": "Le Mans",
+    "fora": "Lyon",
+    "onde": "CazéTV / XSports / CNN Brasil",
+    "campeonato": "LIGUE 1"
+  },
+  {
+    "hora": "11:00",
+    "casa": "Chelsea",
+    "fora": "Newcastle",
+    "onde": "ESPN / Disney+ / CazéTV",
+    "campeonato": "PREMIER LEAGUE"
+  },
+  {
+    "hora": "11:30",
+    "casa": "ST Mirren",
+    "fora": "Aberdeen",
+    "onde": "ESPN / Disney+",
+    "campeonato": "ESCOCÊS"
+  },
+  {
+    "hora": "12:15",
+    "casa": "Real Madrid",
+    "fora": "Getafe",
+    "onde": "CazéTV / SportyNet",
+    "campeonato": "LA LIGA"
+  },
+  {
+    "hora": "12:30",
+    "casa": "Moreirense",
+    "fora": "Academico Viseu",
+    "onde": "ESPN / Disney+",
+    "campeonato": "LIGA PORTUGAL"
+  },
+  {
+    "hora": "13:15",
+    "casa": "Lille",
+    "fora": "Strasbourg",
+    "onde": "CazéTV / XSports / CNN Brasil",
+    "campeonato": "LIGUE 1"
+  },
+  {
+    "hora": "13:15",
+    "casa": "Paris FC",
+    "fora": "Le Havre",
+    "onde": "CazéTV / XSports / CNN Brasil",
+    "campeonato": "LIGUE 1"
+  },
+  {
+    "hora": "13:30",
+    "casa": "Manchester City",
+    "fora": "Tottenham",
+    "onde": "ESPN / Disney+ / CazéTV",
+    "campeonato": "PREMIER LEAGUE"
+  },
+  {
+    "hora": "14:00",
+    "casa": "Parma",
+    "fora": "Napoli",
+    "onde": "ESPN / Disney+ / SportyNet",
+    "campeonato": "SÉRIE A ITALIANA"
+  },
+  {
+    "hora": "14:30",
+    "casa": "Malaga",
+    "fora": "Elche",
+    "onde": "CazéTV / SportyNet",
+    "campeonato": "LA LIGA"
+  },
+  {
+    "hora": "14:30",
+    "casa": "Racing Santander",
+    "fora": "Athletic Club",
+    "onde": "CazéTV / SportyNet",
+    "campeonato": "LA LIGA"
+  },
+  {
+    "hora": "16:45",
+    "casa": "Bologna",
+    "fora": "Juventus",
+    "onde": "ESPN / Disney+ / SportyNet",
+    "campeonato": "SÉRIE A ITALIANA"
+  },
+  {
+    "hora": "16:45",
+    "casa": "Lens",
+    "fora": "Paris Saint Germain",
+    "onde": "CazéTV / XSports / CNN Brasil",
+    "campeonato": "LIGUE 1"
+  },
+  {
+    "hora": "17:00",
+    "casa": "Celta Vigo",
+    "fora": "Deportivo La Coruna",
+    "onde": "CazéTV / SportyNet",
+    "campeonato": "LA LIGA"
+  },
+  {
+    "hora": "17:30",
+    "casa": "Vitória SC",
+    "fora": "Rio Ave",
     "onde": "ESPN / Disney+",
     "campeonato": "LIGA PORTUGAL"
   }

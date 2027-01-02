@@ -2051,6 +2051,19 @@ export const tabelas = {
     },
     {
       "pos": 2,
+      "time": "Brighton & Hove Albion",
+      "p": 37,
+      "j": 19,
+      "v": 11,
+      "e": 4,
+      "d": 4,
+      "gp": 41,
+      "gc": 14,
+      "sg": 27,
+      "aproveitamento": 65
+    },
+    {
+      "pos": 3,
       "time": "Manchester City",
       "p": 35,
       "j": 18,
@@ -2061,19 +2074,6 @@ export const tabelas = {
       "gc": 22,
       "sg": 12,
       "aproveitamento": 65
-    },
-    {
-      "pos": 3,
-      "time": "Brighton & Hove Albion",
-      "p": 34,
-      "j": 18,
-      "v": 10,
-      "e": 4,
-      "d": 4,
-      "gp": 37,
-      "gc": 12,
-      "sg": 25,
-      "aproveitamento": 63
     },
     {
       "pos": 4,
@@ -2220,19 +2220,6 @@ export const tabelas = {
     },
     {
       "pos": 15,
-      "time": "Manchester United",
-      "p": 17,
-      "j": 18,
-      "v": 4,
-      "e": 5,
-      "d": 9,
-      "gp": 25,
-      "gc": 35,
-      "sg": -10,
-      "aproveitamento": 31
-    },
-    {
-      "pos": 16,
       "time": "Sunderland",
       "p": 17,
       "j": 18,
@@ -2243,6 +2230,19 @@ export const tabelas = {
       "gc": 27,
       "sg": -11,
       "aproveitamento": 31
+    },
+    {
+      "pos": 16,
+      "time": "Manchester United",
+      "p": 17,
+      "j": 19,
+      "v": 4,
+      "e": 5,
+      "d": 10,
+      "gp": 27,
+      "gc": 39,
+      "sg": -12,
+      "aproveitamento": 30
     },
     {
       "pos": 17,
@@ -2327,15 +2327,15 @@ export const tabelas = {
     {
       "pos": 3,
       "time": "Atlético Madrid",
-      "p": 38,
-      "j": 18,
-      "v": 12,
+      "p": 41,
+      "j": 19,
+      "v": 13,
       "e": 2,
       "d": 4,
-      "gp": 39,
-      "gc": 22,
-      "sg": 17,
-      "aproveitamento": 70
+      "gp": 41,
+      "gc": 23,
+      "sg": 18,
+      "aproveitamento": 72
     },
     {
       "pos": 4,
@@ -2432,14 +2432,14 @@ export const tabelas = {
       "pos": 11,
       "time": "Rayo Vallecano",
       "p": 21,
-      "j": 17,
+      "j": 18,
       "v": 6,
       "e": 3,
-      "d": 8,
-      "gp": 21,
-      "gc": 32,
-      "sg": -11,
-      "aproveitamento": 41
+      "d": 9,
+      "gp": 22,
+      "gc": 34,
+      "sg": -12,
+      "aproveitamento": 39
     },
     {
       "pos": 12,
@@ -2692,6 +2692,19 @@ export const tabelas = {
     },
     {
       "pos": 11,
+      "time": "Cagliari",
+      "p": 20,
+      "j": 17,
+      "v": 6,
+      "e": 2,
+      "d": 9,
+      "gp": 13,
+      "gc": 23,
+      "sg": -10,
+      "aproveitamento": 39
+    },
+    {
+      "pos": 12,
       "time": "Torino",
       "p": 19,
       "j": 16,
@@ -2704,7 +2717,7 @@ export const tabelas = {
       "aproveitamento": 40
     },
     {
-      "pos": 12,
+      "pos": 13,
       "time": "Monza",
       "p": 19,
       "j": 16,
@@ -2717,30 +2730,17 @@ export const tabelas = {
       "aproveitamento": 40
     },
     {
-      "pos": 13,
-      "time": "Cagliari",
-      "p": 17,
-      "j": 16,
-      "v": 5,
-      "e": 2,
-      "d": 9,
-      "gp": 11,
-      "gc": 22,
-      "sg": -11,
-      "aproveitamento": 35
-    },
-    {
       "pos": 14,
       "time": "Genoa",
       "p": 17,
-      "j": 16,
+      "j": 17,
       "v": 5,
       "e": 2,
-      "d": 9,
-      "gp": 15,
-      "gc": 27,
-      "sg": -12,
-      "aproveitamento": 35
+      "d": 10,
+      "gp": 16,
+      "gc": 29,
+      "sg": -13,
+      "aproveitamento": 33
     },
     {
       "pos": 15,
@@ -3346,6 +3346,19 @@ export const tabelas = {
     },
     {
       "pos": 11,
+      "time": "Al Faisaly",
+      "p": 17,
+      "j": 17,
+      "v": 4,
+      "e": 5,
+      "d": 8,
+      "gp": 22,
+      "gc": 32,
+      "sg": -10,
+      "aproveitamento": 33
+    },
+    {
+      "pos": 12,
       "time": "Al Hazem",
       "p": 16,
       "j": 17,
@@ -3358,7 +3371,7 @@ export const tabelas = {
       "aproveitamento": 31
     },
     {
-      "pos": 12,
+      "pos": 13,
       "time": "Al Khaleej",
       "p": 16,
       "j": 16,
@@ -3371,7 +3384,7 @@ export const tabelas = {
       "aproveitamento": 33
     },
     {
-      "pos": 13,
+      "pos": 14,
       "time": "Al Fayha",
       "p": 15,
       "j": 17,
@@ -3381,19 +3394,6 @@ export const tabelas = {
       "gp": 23,
       "gc": 30,
       "sg": -7,
-      "aproveitamento": 29
-    },
-    {
-      "pos": 14,
-      "time": "Al Faisaly",
-      "p": 14,
-      "j": 16,
-      "v": 3,
-      "e": 5,
-      "d": 8,
-      "gp": 19,
-      "gc": 31,
-      "sg": -12,
       "aproveitamento": 29
     },
     {
@@ -3413,14 +3413,14 @@ export const tabelas = {
       "pos": 16,
       "time": "Al Riyadh",
       "p": 13,
-      "j": 16,
+      "j": 17,
       "v": 3,
       "e": 4,
-      "d": 9,
-      "gp": 13,
-      "gc": 38,
-      "sg": -25,
-      "aproveitamento": 27
+      "d": 10,
+      "gp": 14,
+      "gc": 41,
+      "sg": -27,
+      "aproveitamento": 25
     },
     {
       "pos": 17,
