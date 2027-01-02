@@ -169,22 +169,10 @@ async function testarGoal(busca, exato) {
   const j = await r.json()
   const liga = (j.data || []).find(l => l.name === exato && (l.country?.name || l.country) === 'Brazil')
   if (!liga) return
-  const urls = [
-    `https://api.goal-api.com/v1/fixtures?leagueId=${liga.id}&limit=5`,
-    `https://api.goal-api.com/v1/fixtures/${liga.id}?limit=5`,
-    `https://api.goal-api.com/v1/leagues/${liga.id}/fixtures?limit=5`,
-    `https://api.goal-api.com/v1/leagues/${liga.id}/teams?limit=5`,
-    `https://api.goal-api.com/v1/teams?leagueId=${liga.id}&limit=5`,
-  ]
-  for (const url of urls) {
-    try {
-      const rr = await fetch(url, { headers: auth })
-      const jj = await rr.json().catch(() => ({}))
-      console.log('TESTE', exato, rr.status, url.replace('https://api.goal-api.com/v1/', ''), Object.keys(jj), Array.isArray(jj.data) ? jj.data.length : typeof jj.data, JSON.stringify(jj.data?.[0] || jj).slice(0, 300))
-    } catch (err) {
-      console.log('TESTE erro', exato, url, err.message)
-    }
-  }
+  const rr = await fetch(`https://api.goal-api.com/v1/leagues/${liga.id}/fixtures?limit=3`, { headers: auth })
+  const jj = await rr.json()
+  console.log('PAGINA', exato, JSON.stringify(jj.pagination))
+  console.log('JOGO', exato, JSON.stringify(jj.data?.[0], null, 1))
 }
 
 for (const par of Object.values(ligasGoal2)) {
