@@ -172,7 +172,7 @@ async function tabelaDosJogos(busca, exato, ano) {
   const jogos = []
   let offset = 0
   while (true) {
-    const rr = await fetch(`https://api.goal-api.com/v1/leagues/${liga.id}/fixtures?limit=1000&offset=${offset}`, { headers: auth })
+    const rr = await fetch(`https://api.goal-api.com/v1/leagues/${liga.id}/fixtures?limit=100&offset=${offset}`, { headers: auth })
     const jj = await rr.json()
     jogos.push(...(jj.data || []))
     if (!jj.pagination?.hasMore) break
