@@ -1,24 +1,68 @@
-export const criar = (times) => times.map((time, i) => ({
-  pos: i + 1, time, p: 0, j: 0, v: 0, e: 0, d: 0, gp: 0, gc: 0, sg: 0, aproveitamento: 0
-}))
+import { useState, useEffect } from 'react'
+import { criar, campeonatos, categorias } from '../data/campeonatos'
+import { tabelas } from '../data/tabelas'
+import '../styles/tabelas.css'
 
-export const campeonatos = [
-  { id: 'serieA', categoria: 'brasileiro', nome: 'Série A', bandeira: 'br', times: ['Flamengo', 'Palmeiras', 'Botafogo', 'São Paulo', 'Corinthians', 'Grêmio'] },
-  { id: 'serieB', categoria: 'brasileiro', nome: 'Série B', bandeira: 'br', times: ['Santos', 'Sport', 'Ceará', 'Goiás', 'América-MG', 'Coritiba'] },
-  { id: 'serieC', categoria: 'brasileiro', nome: 'Série C', bandeira: 'br', times: ['Remo', 'Paysandu', 'Botafogo-PB', 'Náutico', 'Figueirense', 'CSA'] },
-  { id: 'serieD', categoria: 'brasileiro', nome: 'Série D', bandeira: 'br', times: ['Moto Club', 'Maranhão AC', 'River-PI', 'Altos', 'Tocantinópolis', 'Águia de Marabá'] },
-  { id: 'carioca', categoria: 'brasileiro', nome: 'Carioca', bandeira: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Bandeira_do_estado_do_Rio_de_Janeiro.svg/320px-Bandeira_do_estado_do_Rio_de_Janeiro.svg.png', times: ['Flamengo', 'Fluminense', 'Botafogo', 'Vasco', 'Volta Redonda', 'Madureira'] },
-  { id: 'paulista', categoria: 'brasileiro', nome: 'Paulista', bandeira: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Bandeira_do_estado_de_S%C3%A3o_Paulo.svg/320px-Bandeira_do_estado_de_S%C3%A3o_Paulo.svg.png', times: ['Palmeiras', 'Corinthians', 'São Paulo', 'Santos', 'Red Bull Bragantino', 'Mirassol'] },
-  { id: 'maranhense', categoria: 'brasileiro', nome: 'Maranhense', bandeira: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Bandeira_do_Maranh%C3%A3o.svg/320px-Bandeira_do_Maranh%C3%A3o.svg.png', times: ['Sampaio Corrêa', 'Moto Club', 'Maranhão AC', 'Imperatriz', 'Pinheiro', 'Tuntum'] },
-  { id: 'premier', categoria: 'europeu', nome: 'Premier League', bandeira: 'gb', times: ['Arsenal', 'Man. City', 'Liverpool', 'Chelsea', 'Man. United', 'Tottenham'] },
-  { id: 'laliga', categoria: 'europeu', nome: 'La Liga', bandeira: 'es', times: ['Real Madrid', 'Barcelona', 'Atlético de Madrid', 'Sevilla', 'Real Sociedad', 'Valencia'] },
-  { id: 'serieAIt', categoria: 'europeu', nome: 'Série A Italiana', bandeira: 'it', times: ['Inter', 'Milan', 'Juventus', 'Napoli', 'Roma', 'Atalanta'] },
-  { id: 'mls', categoria: 'mundo', nome: 'MLS', bandeira: 'us', times: ['Inter Miami', 'LA Galaxy', 'LAFC', 'New York Red Bulls', 'Atlanta United', 'Seattle Sounders'] },
-  { id: 'arabia', categoria: 'mundo', nome: 'Campeonato Saudita', bandeira: 'sa', times: ['Al-Hilal', 'Al-Nassr', 'Al-Ittihad', 'Al-Ahli', 'Al-Ettifaq', 'Al-Qadsiah'] },
-]
+const Bandeira = ({ codigo }) => {
+  if (!codigo) return null
+  const src = codigo.startsWith('http') ? codigo : `https://flagcdn.com/w40/${codigo}.png`
+  return <img src={src} alt="" style={{ width: 22, height: 15, borderRadius: 3, verticalAlign: 'middle', marginRight: 6, objectFit: 'cover' }} />
+}
 
-export const categorias = [
-  { id: 'brasileiro', nome: 'BRASILEIRO', bandeira: 'br' },
-  { id: 'europeu', nome: 'EUROPEU', bandeira: 'eu' },
-  { id: 'mundo', nome: 'MUNDO', bandeira: '' },
-]
+export default function Tabelas() {
+  const [aba, setAba] = useState('serieA')
+  const [categoria, setCategoria] = useState('brasileiro')
+  const lista = campeonatos.filter((c) => c.categoria === categoria)
+  const atual = campeonatos.find((c) => c.id === aba) || lista[0]
+  const linhasBrutas = tabelas[atual.id]?.length ? tabelas[atual.id] : criar(atual.times || [])
+  const linhas = linhasBrutas.map((t, i) => ({
+    pos: t.pos ?? i + 1,
+    time: typeof t.time === 'string' ? t.time : (t.time?.name || ''),
+    p: t.p ?? 0, j: t.j ?? 0, v: t.v ?? 0, e: t.e ?? 0, d: t.d ?? 0,
+    gp: t.gp ?? 0, gc: t.gc ?? 0, sg: t.sg ?? 0,
+    aproveitamento: t.aproveitamento ?? 0
+  }))
+
+  useEffect(() => { window.__tabelaAtual = atual }, [atual])
+
+  return (
+    <>
+      <h2 className="titulo">🏆 Tabelas</h2>
+      <nav>
+        {categorias.map((cat) => (
+          <button key={cat.id} className={categoria === cat.id ? 'ativo' : ''} onClick={() => { setCategoria(cat.id); setAba(campeonatos.find((c) => c.categoria === cat.id).id) }}>
+            {cat.id === 'mundo' ? '🌍 ' : <Bandeira codigo={cat.bandeira} />}
+            {cat.nome}
+          </button>
+        ))}
+      </nav>
+      <nav>
+        {lista.map((c) => (
+          <button key={c.id} className={aba === c.id ? 'ativo' : ''} onClick={() => setAba(c.id)}>
+            <Bandeira codigo={c.bandeira} />
+            {c.nome}
+          </button>
+        ))}
+      </nav>
+      <div className="tabela-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th><th>%</th></tr>
+          </thead>
+          <tbody>
+            {linhas.map((t, i) => (
+              <tr key={i}>
+                <td>{t.pos}</td>
+                <td className="time">{t.time}</td>
+                <td><b>{t.p}</b></td>
+                <td>{t.j}</td><td>{t.v}</td><td>{t.e}</td><td>{t.d}</td>
+                <td>{t.gp}</td><td>{t.gc}</td><td>{t.sg}</td>
+                <td>{t.aproveitamento}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )
+}
