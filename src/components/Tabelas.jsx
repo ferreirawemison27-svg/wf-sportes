@@ -65,4 +65,4 @@ export default function Tabelas() {
       </div>
     </div>
   )
-}
+}AnimationPlaybackEvent
