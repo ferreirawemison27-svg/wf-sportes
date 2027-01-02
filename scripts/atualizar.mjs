@@ -114,9 +114,7 @@ for (const [nome, slug] of Object.entries(ligasTabela)) {
 
 const ligasGoal = {
   serieC: ['Serie C', 'Serie C'],
-  serieD: ['Serie D', 'Serie D'],
   paulista: ['Paulista A1', 'Paulista A1'],
-  carioca: ['Carioca', 'Carioca Série A'],
   maranhense: ['Maranhense 1', 'Maranhense 1'],
 }
 
@@ -125,13 +123,10 @@ async function buscarGoal(busca, exato) {
   const r = await fetch(`https://api.goal-api.com/v1/leagues?search=${encodeURIComponent(busca)}&limit=20`, { headers: auth })
   const j = await r.json()
   const lista = j.data || []
-  console.log('GOAL busca', busca, lista.map(l => l.name + ' | ' + (l.country?.name || l.country || '')))
   const liga = lista.find(l => l.name === exato && (l.country?.name || l.country) === 'Brazil') || lista[0]
   if (!liga) return []
   const r2 = await fetch(`https://api.goal-api.com/v1/standings/${liga.id}?limit=200`, { headers: auth })
   const j2 = await r2.json()
-  console.log('GOAL standings chaves', exato, Object.keys(j2), Array.isArray(j2.data) ? j2.data.length : typeof j2.data, 'count', j2.count)
-  console.log('GOAL linhas', exato, (j2.data || []).map(t => (t.team?.name || t.teamName) + ' j=' + (t.overallLeaguePlayed ?? t.played) + ' p=' + (t.overallLeaguePTS ?? t.points) + ' pos=' + (t.overallLeaguePosition ?? t.position)))
   const linhas = Array.isArray(j2.data) ? j2.data : []
   const mapa = new Map()
   for (const t of linhas) {
@@ -160,6 +155,46 @@ for (const [nome, par] of Object.entries(ligasGoal)) {
     console.log('Tabela GOAL', nome, tabela.length, tabela.slice(0, 3).map(t => t.time))
   } catch (err) {
     console.log('Tabela GOAL erro', nome, err.message)
+  }
+}
+
+const ligasApi = {
+  serieD: [80, 2026],
+  carioca: [83, 2027],
+}
+
+async function buscarApi(league, season) {
+  const r = await fetch(`https://v3.football.api-sports.io/standings?league=${league}&season=${season}`, {
+    headers: { 'x-apisports-key': chave }
+  })
+  const j = await r.json()
+  console.log('API liga', league, season, 'erros', JSON.stringify(j.errors), 'resultados', j.results)
+  const grupos = j.response?.[0]?.league?.standings || []
+  console.log('API grupos', league, grupos.map(g => g.length + ':' + (g[0]?.group || '') + ':' + (g[0]?.team?.name || '')))
+  const mapa = new Map()
+  for (const grupo of grupos) {
+    for (const t of grupo) {
+      const jogos = t.all?.played || 0
+      const linha = {
+        pos: 0, time: t.team?.name || '', p: t.points || 0, j: jogos,
+        v: t.all?.win || 0, e: t.all?.draw || 0, d: t.all?.lose || 0,
+        gp: t.all?.goals?.for || 0, gc: t.all?.goals?.against || 0,
+        sg: t.goalsDiff || 0,
+        aproveitamento: jogos ? Math.round((t.points || 0) / (jogos * 3) * 100) : 0
+      }
+      if (!mapa.has(linha.time) || jogos > mapa.get(linha.time).j) mapa.set(linha.time, linha)
+    }
+  }
+  return [...mapa.values()].sort((a, b) => b.p - a.p || b.sg - a.sg || b.gp - a.gp).map((t, i) => ({ ...t, pos: i + 1 }))
+}
+
+for (const [nome, par] of Object.entries(ligasApi)) {
+  try {
+    const tabela = await buscarApi(par[0], par[1])
+    if (tabela.length) tabelas[nome] = tabela
+    console.log('Tabela API', nome, tabela.length, tabela.slice(0, 5).map(t => t.time))
+  } catch (err) {
+    console.log('Tabela API erro', nome, err.message)
   }
 }
 
